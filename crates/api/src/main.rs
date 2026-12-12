@@ -19,7 +19,7 @@ use utoipa_swagger_ui::SwaggerUi;
     info(
         title = "Luna Offers API",
         version = "0.1.0",
-        description = "REST API for current free Amazon Luna game offers"
+        description = "REST API for current Amazon Luna game offers"
     )
 )]
 struct ApiDoc;
