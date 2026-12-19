@@ -18,7 +18,7 @@ pub fn map_err(err: RepositoryError) -> StatusCode {
 
 #[utoipa::path(
     get,
-    path = "/LunaGames",
+    path = "/luna/games",
     params(GameQuery),
     responses(
         (status = 200, description = "List of available Luna games", body = [Game]),
@@ -32,7 +32,7 @@ pub async fn get_games(State(state): State<AppState>, Query(query): Query<GameQu
 
 #[utoipa::path(
     get,
-    path = "/LunaGames/{id}",
+    path = "/luna/games/{id}",
     params(
         ("id" = String, Path, description = "Game ID")
     ),

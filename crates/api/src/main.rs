@@ -7,7 +7,7 @@ use db::sqlite::SqliteGameRepository;
 use models::{Game, Store};
 use state::AppState;
 use utoipa::OpenApi;
-use utoipa_swagger_ui::SwaggerUi;
+use utoipa_swagger_ui::{Config, SwaggerUi, Url};
 
 #[derive(OpenApi)]
 #[openapi(
@@ -36,9 +36,27 @@ async fn main() {
         game_repository: Arc::new(repo),
     };
 
+    let mut swagger_urls = vec![Url::with_primary("Luna Games", "/luna/openapi.json", true)];
+    if let Ok(extra) = std::env::var("SWAGGER_EXTRA_URLS") {
+        let extra: &'static str = Box::leak(extra.into_boxed_str());
+        for entry in extra.split(',') {
+            if let Some((name, url)) = entry.split_once('=') {
+                let name = name.trim();
+                let url = url.trim();
+                if !name.is_empty() && !url.is_empty() {
+                    swagger_urls.push(Url::new(name, url));
+                }
+            }
+        }
+    }
+
     let app = routes::luna_games::router()
         .with_state(app_state)
-        .merge(SwaggerUi::new("/swagger-ui").url("/api-docs/openapi.json", ApiDoc::openapi()));
+        .merge(
+            SwaggerUi::new("/swagger-ui")
+                .url("/luna/openapi.json", ApiDoc::openapi())
+                .config(Config::new(swagger_urls)),
+        );
 
     let listener = tokio::net::TcpListener::bind(&bind_addr)
         .await

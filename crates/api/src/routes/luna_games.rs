@@ -4,6 +4,6 @@ use crate::handlers::games::{get_games, get_game_by_id};
 
 pub fn router() -> Router<AppState> {
     Router::new()
-        .route("/LunaGames", get(get_games))
-        .route("/LunaGames/{id}", get(get_game_by_id))
+        .route("/luna/games", get(get_games))
+        .route("/luna/games/{id}", get(get_game_by_id))
 }

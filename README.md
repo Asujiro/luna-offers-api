@@ -1,6 +1,6 @@
 # luna-offers-api
 
-Scrapes current free Amazon Luna (Prime Gaming) game offers with Playwright, stores them in SQLite, and serves them via an Axum REST API.
+Scrapes current Amazon Luna game offers with Playwright, stores them in SQLite, and serves them via an Axum REST API.
 
 ## Structure
 
@@ -33,18 +33,24 @@ Start the API server:
 cargo run -p api
 ```
 
-The API listens on `127.0.0.1:3000` by default. You can override the bind address and database path via environment variables:
+The API listens on `127.0.0.1:3000` by default. You can override the bind address, database path, and optional extra Swagger UI specs via environment variables:
 
 ```bash
 BIND_ADDR=127.0.0.1:3000 DATABASE_URL=sqlite:luna.db cargo run -p api
 ```
 
+Optional: add other OpenAPI specs to the Swagger UI dropdown (comma-separated `Name=URL` pairs):
+
+```bash
+SWAGGER_EXTRA_URLS="Fab Assets=/fab/openapi.json" cargo run -p api
+```
+
 ## Endpoints
 
-Swagger UI is available at `/swagger-ui` (OpenAPI spec at `/api-docs/openapi.json`).
+Swagger UI is available at `/swagger-ui` (OpenAPI spec at `/luna/openapi.json`).
 
-- `GET /LunaGames` - returns all games. Optional query filter: `?store=luna|epic|gog|ubisoft|ea|other`
-- `GET /LunaGames/{id}` - returns a single game by ID (`404` if not found)
+- `GET /luna/games` - returns all games. Optional query filter: `?store=luna|epic|gog|ubisoft|ea|other`
+- `GET /luna/games/{id}` - returns a single game by ID (`404` if not found)
 
 Example response:
 
